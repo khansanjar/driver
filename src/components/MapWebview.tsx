@@ -30,7 +30,7 @@ export default function MapWebview({
     <!DOCTYPE html>
     <html>
       <head>
-        <meta name="viewport" content="initial-scale=1.0, user-scalable=no" />
+        <meta name="viewport" content="initial-scale=1.0, user-scalable=yes" />
         <style>
           #map { height: 100vh; width: 100vw; }
           body { margin: 0; padding: 0; }
@@ -42,13 +42,13 @@ export default function MapWebview({
           let directionsRenderer;
           let directionsService;
 
-          // Map Initialization
           function initMap() {
             console.log('[MapsWebview] initMap called');
             map = new google.maps.Map(document.getElementById('map'), {
               center: { lat: ${region.latitude}, lng: ${region.longitude} },
               zoom: 12,
-              disableDefaultUI: true
+              disableDefaultUI: false,
+              gestureHandling: 'auto'
             });
 
             directionsService = new google.maps.DirectionsService();
@@ -243,7 +243,7 @@ export default function MapWebview({
         <div id="map"></div>
       </body>
     </html>
-  `;
+    `;
   }, [region, markers, directions, userLocation, apiKey]);
 
   useEffect(() => {

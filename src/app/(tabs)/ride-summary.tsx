@@ -2,13 +2,13 @@ import { BlurView } from "expo-blur";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { MapBackdrop } from "@/components/MapBackdrop";
+import DriverMap from "@/components/drivermap";
 import { colors, radii, shadow, spacing, typography } from "@/constants/theme";
 
 export default function RideSummaryScreen() {
   return (
     <View style={styles.screen}>
-      <MapBackdrop muted />
+      <DriverMap />
       <BlurView intensity={40} tint="dark" style={StyleSheet.absoluteFill} />
       <SafeAreaView style={styles.overlay}>
         <View style={styles.card}>

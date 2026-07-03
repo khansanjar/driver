@@ -1,3 +1,4 @@
+import React from "react";
 import { Ionicons } from "@expo/vector-icons";
 import Animated, { FadeInDown, SlideInUp } from "react-native-reanimated";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -5,12 +6,22 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import DriverMap from "@/components/drivermap";
 import { MetricPill } from "@/components/MetricPill";
 import { colors, radii, shadow, spacing, typography } from "@/constants/theme";
+import { MapCoordinate } from "@/types/type";
 
 export default function HomeScreen() {
+  const [incomingRideDestination, setIncomingRideDestination] = React.useState<MapCoordinate | undefined>(undefined);
+
+  // React.useEffect(() => {
+  //   setIncomingRideDestination({
+  //     latitude: 40.754,
+  //     longitude: -73.978,
+  //   });
+  // }, []);
+
   return (
     <View style={styles.screen}>
-      <DriverMap />
-      <SafeAreaView style={styles.overlay}>
+      <DriverMap destination={incomingRideDestination} />
+      <SafeAreaView style={styles.overlay} pointerEvents="box-none">
         <Animated.View entering={FadeInDown.springify()} style={styles.onlineCard}>
           <View>
             <Text style={styles.kicker}>Driver mode</Text>

@@ -9,7 +9,7 @@ export default function NavigationScreen() {
   return (
     <View style={styles.screen}>
       <DriverMap />
-      <SafeAreaView style={styles.overlay}>
+      <SafeAreaView style={styles.overlay} pointerEvents="box-none">
         <Animated.View entering={FadeInDown.springify()} style={styles.turnBanner}>
           <View style={styles.turnIcon}>
             <Ionicons name="arrow-back" size={34} color={colors.background} />

@@ -12,7 +12,7 @@ export default function ActiveRideScreen() {
       <View style={styles.mapPane}>
         <DriverMap />
       </View>
-      <SafeAreaView style={styles.card}>
+      <SafeAreaView style={styles.card} pointerEvents="box-none">
         <View style={styles.handle} />
         <View style={styles.headerRow}>
           <Image source={{ uri: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=240" }} style={styles.avatar} />

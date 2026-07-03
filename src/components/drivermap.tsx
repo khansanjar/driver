@@ -1,20 +1,11 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 import MapWebview from "./MapWebview";
 import { colors } from "@/constants/theme";
 import { MapCoordinate, MapRegion } from "@/types/type";
-
-const demoDriverLocation: MapCoordinate = {
-  latitude: 40.747,
-  longitude: -73.984,
-};
-
-const demoDestination: MapCoordinate = {
-  latitude: 40.754,
-  longitude: -73.978,
-};
-
+import * as Location from "expo-location";
+import { ActivityIndicator } from "react-native";
 function calculateRegion(origin: MapCoordinate, destination?: MapCoordinate): MapRegion {
   if (!destination) {
     return {
@@ -38,36 +29,78 @@ function calculateRegion(origin: MapCoordinate, destination?: MapCoordinate): Ma
 }
 
 type Props = {
-  showDestination?: boolean;
+  destination?: MapCoordinate;
   onRouteStatusChange?: (isValid: boolean) => void;
 };
 
-const DriverMap = ({ showDestination = true, onRouteStatusChange }: Props) => {
-  const region = useMemo(
-    () => calculateRegion(demoDriverLocation, showDestination ? demoDestination : undefined),
-    [showDestination],
-  );
+const DriverMap = ({ destination, onRouteStatusChange }: Props) => {
+  const [driverLocation, setDriverLocation] = useState<MapCoordinate | null>(null);
+
+  useEffect(() => {
+    let watchSubscription: Location.LocationSubscription | null = null;
+
+    (async () => {
+      let { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== "granted") return;
+
+      const initialLocation = await Location.getCurrentPositionAsync({});
+      setDriverLocation({
+        latitude: initialLocation.coords.latitude,
+        longitude: initialLocation.coords.longitude,
+      });
+
+      watchSubscription = await Location.watchPositionAsync(
+        {
+          accuracy: Location.Accuracy.High,
+          timeInterval: 5000,
+          distanceInterval: 10,
+        },
+        (location) => {
+          setDriverLocation({
+            latitude: location.coords.latitude,
+            longitude: location.coords.longitude,
+          });
+        }
+      );
+    })();
+
+    return () => {
+      watchSubscription?.remove();
+    };
+  }, []);
+
+  const region = useMemo(() => {
+    if (!driverLocation) return { latitude: 0, longitude: 0, latitudeDelta: 0.035, longitudeDelta: 0.035 };
+    return calculateRegion(driverLocation, destination);
+  }, [driverLocation, destination]);
 
   const handleRouteStatusChange = (isValid: boolean) => {
     onRouteStatusChange?.(isValid);
   };
+if (!driverLocation) {
+  return (
+    <View style={[styles.container, styles.loadingContainer]}>
+      <ActivityIndicator size="large" color={colors.accentBlue} />
+    </View>
+  );
+}
 
   return (
     <View style={styles.container}>
       <MapWebview
         region={region}
-        markers={[{ id: "pickup", title: "Pickup", ...demoDriverLocation }]}
+        markers={[{ id: "driver", title: "Your location", ...driverLocation }]}
         directions={
-          showDestination
+          destination
             ? {
-                origin: demoDriverLocation,
-                destination: demoDestination,
+                origin: driverLocation,
+                destination: destination,
                 strokeColor: colors.accentBlue,
                 strokeWidth: 5,
               }
             : undefined
         }
-        userLocation={demoDriverLocation}
+        userLocation={driverLocation}
         onRouteStatusChange={handleRouteStatusChange}
       />
     </View>
@@ -80,5 +113,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
+  },
+  loadingContainer: {
+    justifyContent: "center",
+    alignItems: "center",
   },
 });
