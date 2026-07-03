@@ -1,0 +1,10 @@
+
+> driver-premium-expo@1.0.0 start
+> expo start --port 8081
+
+Starting project at C:\Users\h\Documents\Codex\2026-07-03\step-1-design-theme-definition-constants
+Using src/app as the root directory for Expo Router.
+Starting Metro Bundler
+TypeScript: The tsconfig.json#include property has been updated
+Waiting on http://localhost:8081
+Logs for your project will appear below.

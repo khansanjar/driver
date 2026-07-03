@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Driver Premium",
+    "slug": "driver-premium",
+    "scheme": "driverpremium",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "experiments": {
+      "typedRoutes": true
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
